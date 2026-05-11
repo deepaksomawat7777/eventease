@@ -1,0 +1,181 @@
+<div class="min-h-screen bg-surface flex flex-col md:flex-row font-sans">
+    <!-- Sidebar -->
+    <aside class="bg-midnight text-white w-full md:w-72 md:min-h-screen flex flex-col transition-all duration-300"
+        [class.hidden]="!isSidebarOpen">
+        <div class="p-8 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center border border-white/20">
+                    <span class="material-symbols-outlined text-champagne">celebration</span>
+                </div>
+                <h2 class="text-xl font-extrabold tracking-tight">EventEase</h2>
+            </div>
+            <button class="md:hidden text-white/50 hover:text-white" (click)="toggleSidebar()">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <nav class="flex-1 px-4 space-y-2 mt-4">
+            <a href="#" class="flex items-center gap-4 px-4 py-3 bg-champagne text-midnight rounded-2xl font-bold transition-all">
+                <span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+            <a href="#" class="flex items-center gap-4 px-4 py-3 text-gray-400 hover:text-white hover:bg-white/5 rounded-2xl font-bold transition-all">
+                <span class="material-symbols-outlined">event</span>
+                My Events
+            </a>
+            <a href="#" class="flex items-center gap-4 px-4 py-3 text-gray-400 hover:text-white hover:bg-white/5 rounded-2xl font-bold transition-all">
+                <span class="material-symbols-outlined">groups</span>
+                Guest List
+            </a>
+            <a href="#" class="flex items-center gap-4 px-4 py-3 text-gray-400 hover:text-white hover:bg-white/5 rounded-2xl font-bold transition-all">
+                <span class="material-symbols-outlined">account_balance_wallet</span>
+                Budget
+            </a>
+            <a href="#" class="flex items-center gap-4 px-4 py-3 text-gray-400 hover:text-white hover:bg-white/5 rounded-2xl font-bold transition-all">
+                <span class="material-symbols-outlined">storefront</span>
+                Vendors
+            </a>
+        </nav>
+
+        <div class="p-8">
+            <div class="bg-white/5 border border-white/10 rounded-3xl p-6 relative overflow-hidden group hover:bg-white/10 transition-all cursor-pointer">
+                <div class="absolute -right-5 -top-5 w-24 h-24 bg-champagne/20 rounded-full blur-2xl"></div>
+                <h4 class="text-white font-bold mb-1">Need Help?</h4>
+                <p class="text-gray-400 text-xs mb-4">Contact your dedicated planner.</p>
+                <button class="w-full py-2 bg-white/10 hover:bg-champagne hover:text-midnight text-white text-xs font-bold rounded-xl transition-all">
+                    Message Concierge
+                </button>
+            </div>
+        </div>
+        
+        <div class="p-4 border-t border-white/10">
+            <a routerLink="/" class="flex items-center gap-4 px-4 py-3 text-gray-400 hover:text-white hover:bg-white/5 rounded-2xl font-bold transition-all">
+                <span class="material-symbols-outlined">logout</span>
+                Sign Out
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col max-h-screen overflow-y-auto">
+        <!-- Header -->
+        <header class="bg-white glass-nav sticky top-0 z-30 px-8 py-5 flex items-center justify-between border-b border-gray-100">
+            <div class="flex items-center gap-4">
+                <button class="md:hidden text-midnight" (click)="toggleSidebar()">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <h1 class="text-2xl font-extrabold text-midnight hidden sm:block">Overview</h1>
+            </div>
+            <div class="flex items-center gap-6">
+                <button class="relative text-gray-400 hover:text-midnight transition-colors">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span class="absolute top-0 right-0 w-2 h-2 bg-search-orange rounded-full"></span>
+                </button>
+                <div class="flex items-center gap-3 pl-6 border-l border-gray-200">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-sm font-bold text-midnight leading-none">Aditi Sharma</p>
+                        <p class="text-xs text-gray-500 mt-1">Premium Member</p>
+                    </div>
+                    <img src="https://i.pravatar.cc/150?img=47" alt="Profile" class="w-10 h-10 rounded-full object-cover border-2 border-champagne/30" />
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="p-8 space-y-8">
+            <!-- Welcome Banner -->
+            <div class="bg-midnight rounded-4xl p-10 relative overflow-hidden text-white flex flex-col md:flex-row items-center justify-between shadow-premium">
+                <div class="absolute right-0 top-0 w-1/2 h-full bg-linear-to-l from-champagne/20 to-transparent"></div>
+                <div class="relative z-10 max-w-xl">
+                    <span class="text-champagne font-bold tracking-[0.2em] text-xs uppercase mb-2 block">Next Event</span>
+                    <h2 class="text-4xl font-extrabold mb-4">The Grand Royal Wedding</h2>
+                    <p class="text-gray-300">Udaipur Palace • 45 Days Remaining</p>
+                </div>
+                <div class="relative z-10 mt-8 md:mt-0">
+                    <button class="px-8 py-4 bg-champagne text-midnight font-extrabold rounded-2xl hover:bg-white hover:scale-105 transition-all shadow-xl shadow-champagne/20" routerLink="/info">
+                        Plan New Event
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-soft hover:-translate-y-1 transition-transform">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-12 h-12 bg-champagne/10 text-champagne rounded-2xl flex items-center justify-center">
+                            <span class="material-symbols-outlined">groups</span>
+                        </div>
+                        <span class="px-3 py-1 bg-green-50 text-green-600 text-xs font-bold rounded-full">+12 new</span>
+                    </div>
+                    <h3 class="text-gray-500 text-sm font-bold uppercase tracking-wider mb-1">Confirmed Guests</h3>
+                    <p class="text-4xl font-extrabold text-midnight">342<span class="text-lg text-gray-400 font-medium">/500</span></p>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-soft hover:-translate-y-1 transition-transform">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-12 h-12 bg-search-orange/10 text-search-orange rounded-2xl flex items-center justify-center">
+                            <span class="material-symbols-outlined">account_balance_wallet</span>
+                        </div>
+                        <span class="px-3 py-1 bg-gray-50 text-gray-600 text-xs font-bold rounded-full">On track</span>
+                    </div>
+                    <h3 class="text-gray-500 text-sm font-bold uppercase tracking-wider mb-1">Budget Utilized</h3>
+                    <p class="text-4xl font-extrabold text-midnight">₹15.4<span class="text-lg text-gray-400 font-medium">L</span></p>
+                    <div class="w-full bg-gray-100 h-2 rounded-full mt-4">
+                        <div class="bg-search-orange h-2 rounded-full" style="width: 45%"></div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-soft hover:-translate-y-1 transition-transform">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-12 h-12 bg-midnight/5 text-midnight rounded-2xl flex items-center justify-center">
+                            <span class="material-symbols-outlined">storefront</span>
+                        </div>
+                        <span class="px-3 py-1 bg-search-orange/10 text-search-orange text-xs font-bold rounded-full">3 Pending</span>
+                    </div>
+                    <h3 class="text-gray-500 text-sm font-bold uppercase tracking-wider mb-1">Hired Vendors</h3>
+                    <p class="text-4xl font-extrabold text-midnight">8<span class="text-lg text-gray-400 font-medium">/12</span></p>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="bg-white rounded-4xl border border-gray-100 shadow-soft p-8">
+                <div class="flex items-center justify-between mb-8">
+                    <h3 class="text-2xl font-extrabold text-midnight">Recent Activity</h3>
+                    <a href="#" class="text-champagne font-bold text-sm hover:underline">View All</a>
+                </div>
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center text-green-600 shrink-0 mt-1">
+                            <span class="material-symbols-outlined text-sm">check_circle</span>
+                        </div>
+                        <div>
+                            <p class="text-midnight font-bold">Catering Menu Finalized</p>
+                            <p class="text-gray-500 text-sm mt-1">The royal Rajasthani thali menu has been approved by both families.</p>
+                            <p class="text-gray-400 text-xs mt-2 font-medium">2 hours ago</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 shrink-0 mt-1">
+                            <span class="material-symbols-outlined text-sm">mail</span>
+                        </div>
+                        <div>
+                            <p class="text-midnight font-bold">Invitations Dispatched</p>
+                            <p class="text-gray-500 text-sm mt-1">Digital save-the-dates sent to 342 guests via email.</p>
+                            <p class="text-gray-400 text-xs mt-2 font-medium">Yesterday</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-champagne/10 flex items-center justify-center text-champagne shrink-0 mt-1">
+                            <span class="material-symbols-outlined text-sm">payments</span>
+                        </div>
+                        <div>
+                            <p class="text-midnight font-bold">Advance Payment Processed</p>
+                            <p class="text-gray-500 text-sm mt-1">₹5,00,000 paid to Udaipur Palace for venue reservation.</p>
+                            <p class="text-gray-400 text-xs mt-2 font-medium">3 days ago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>

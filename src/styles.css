@@ -1,3 +1,122 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import "tailwindcss";
+
+@theme {
+    --color-midnight: #0A0F1D;
+    --color-midnight-light: #151C2E;
+    --color-champagne: #C5A059;
+    --color-champagne-light: #F3E5D8;
+    --color-surface: #FDFCFB;
+    --color-search-orange: #F3941C;
+
+    --font-sans: "Plus Jakarta Sans", sans-serif;
+
+    --spacing-18: 4.5rem;
+    --spacing-22: 5.5rem;
+
+    --radius-4xl: 2rem;
+
+    --shadow-soft: 0 4px 20px -2px rgba(10, 15, 29, 0.05);
+    --shadow-premium: 0 20px 40px -15px rgba(10, 15, 29, 0.1);
+}
+
+@layer base {
+    body {
+        @apply bg-surface text-midnight antialiased;
+    }
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.glass-nav {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(197, 160, 89, 0.1);
+}
+
+.hero-gradient {
+    background: linear-gradient(180deg, rgba(10, 15, 29, 0.85) 0%, rgba(10, 15, 29, 0.4) 100%);
+}
+
+@keyframes curtain-drop {
+    from {
+        transform: scaleY(0);
+        opacity: 0;
+    }
+
+    to {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+}
+
+@keyframes slide-up {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes curtain-lift {
+    from {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+
+    to {
+        transform: scaleY(0);
+        opacity: 0;
+    }
+}
+
+.animate-curtain-drop {
+    animation: curtain-drop 0.5s ease-out forwards;
+    transform-origin: top;
+}
+
+.animate-curtain-lift {
+    animation: curtain-lift 0.5s ease-in forwards;
+    transform-origin: top;
+}
+
+.animate-slide-up {
+    animation: slide-up 0.5s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.animate-scroll {
+    animation: scroll 30s linear infinite;
+    will-change: transform;
+    width: max-content;
+}
+
+.animate-scroll:hover {
+    animation-play-state: paused;
+}

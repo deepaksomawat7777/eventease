@@ -1,0 +1,311 @@
+<div class="relative flex min-h-screen w-full flex-col">
+    <app-navbar [isMobileMenuOpen]="isMobileMenuOpen" [isClosing]="isClosing" (toggleMenu)="toggleMobileMenu()" />
+
+    <app-hero />
+
+    <!-- Portfolio / Specialties Section -->
+    <section class="py-32 px-8 md:px-20 bg-surface">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-20">
+                <div class="max-w-2xl">
+                    <span class="text-champagne font-bold tracking-[0.2em] text-xs uppercase mb-4 block">Our
+                        Specialties</span>
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-midnight leading-tight">Bespoke Cultural Mastery
+                    </h2>
+                </div>
+                <a class="text-midnight font-bold flex items-center gap-3 group border-b-2 border-champagne/30 pb-1 hover:border-champagne transition-all"
+                    routerLink="/info">
+                    View Portfolios <span
+                        class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
+                </a>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <a class="group relative aspect-4/5 overflow-hidden rounded-3xl shadow-soft" routerLink="#">
+                    <img alt="Big Fat Indian Wedding"
+                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuA18H8rD6BBuXk3WwmEtxbo8evZIWOhjkXEmjGik72vStTnAly-s0WiBgcI9QssOgzaadJoPD-v9zohWj4-osm1DgUBbjIT9Cdr-VKkhKUnSqcf1uYEFbiIqPoGms6wQg4AOBSGOgvA7wyi3XiyYd_2UDGUIiNoJgrQaEFl8E88VbF122rtA18PNrIibmiMzKUm2EoCarjZaYd2E5KsjXTk0XDeTf7NktpQ8RwEjEyoAusWxc0rwIsbIACoZtZD0l32H6j_wWewonE" />
+                    <div class="absolute inset-0 bg-linear-to-t from-midnight/90 via-midnight/20 to-transparent">
+                    </div>
+                    <div class="absolute bottom-8 left-8 right-8">
+                        <span class="material-symbols-outlined text-champagne mb-4 block text-3xl">temple_hindu</span>
+                        <h4 class="text-white text-2xl font-bold">Royal Weddings</h4>
+                        <p class="text-white/60 text-sm mt-1">Palatial settings for grand ceremonies</p>
+                    </div>
+                </a>
+                <a class="group relative aspect-4/5 overflow-hidden rounded-3xl shadow-soft" routerLink="#">
+                    <img alt="Indian Sangeet Decor"
+                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXwticcFJa6wihqGGLn_x9DBFGzVGz-55toO5M0Q2fsFXZvb5IVYlL6a2mKSkRm7VhoXYW31E967UGuil42Op2s_OaH_aIKq1ttnGYUAHlJBzH2bWhcXWgm6_Iwf9_OQwySZ7JfZKli8Y1_GZh30jz0JEGj2drsSlNaPAfL7-umuMxIVzfDBmiUp2sMpST4NgLVhMyqNRT4xLxe09CzXg4Txj3Uoj7-InrZV5VAfM-7SQ37aZefW47lZDk1a5m4pHzhGTZ9CD7OWE" />
+                    <div class="absolute inset-0 bg-linear-to-t from-midnight/90 via-midnight/20 to-transparent">
+                    </div>
+                    <div class="absolute bottom-8 left-8 right-8">
+                        <span class="material-symbols-outlined text-champagne mb-4 block text-3xl">nightlife</span>
+                        <h4 class="text-white text-2xl font-bold">Sangeet Nights</h4>
+                        <p class="text-white/60 text-sm mt-1">Vibrant musical extravaganzas</p>
+                    </div>
+                </a>
+                <a class="group relative aspect-4/5 overflow-hidden rounded-3xl shadow-soft" routerLink="#">
+                    <img alt="Luxury Indian Corporate Event"
+                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9pX9xkNdu_NblTT6tn9lBqLifDUhvQ8mQ1WNon9ief5EBiKd-eKcG1pg3aXPBlM8N-12W69iRpJoQdpuhn4h2VNSZWq8plJ-K-hIUe4tuk6KEG_hQp2vCxXEvugKsXUfrs0zwRJH1K89ZBpgvqaVXPweW_7_0ZbP9GkZTy5QaEwoloxmOaQBFopQp19dZW__JXwni19a-1JJaQhhgHXMNtg-ga-CCdg353n4m2ZxGDnkfVODVK0BgcooVnn-pmUq0LEFB3vnj3-w" />
+                    <div class="absolute inset-0 bg-linear-to-t from-midnight/90 via-midnight/20 to-transparent">
+                    </div>
+                    <div class="absolute bottom-8 left-8 right-8">
+                        <span class="material-symbols-outlined text-champagne mb-4 block text-3xl">handshake</span>
+                        <h4 class="text-white text-2xl font-bold">Business Summits</h4>
+                        <p class="text-white/60 text-sm mt-1">Impeccable corporate hospitality</p>
+                    </div>
+                </a>
+                <a class="group relative aspect-4/5 overflow-hidden rounded-3xl shadow-soft" routerLink="#">
+                    <img alt="Anniversary at Palace"
+                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOrQpQsYOSlikX8owLoO8lRkpiD0PaFfIVx7Yjt7Y1KeGEQZDrgDLVunw6ultabzGjqTdiKgijicrB50RpXMRItNUE1yK5FnDUDRoQnjWBBS9sfPfoiEzxq9xndma5FCezqC69620hkk8iGFQ1o9WHcP4l_K3wKIgdQq40ewVcaskGB65QXwT1zT8PPZlmkiFMjfF0bbDdeNIXSP-dhB2DOKCHJJHBnjnDFJxXw9kWZas9fuzRr4Qh3j8LAcfL1TBouP1gHyQQKWk" />
+                    <div class="absolute inset-0 bg-linear-to-t from-midnight/90 via-midnight/20 to-transparent">
+                    </div>
+                    <div class="absolute bottom-8 left-8 right-8">
+                        <span class="material-symbols-outlined text-champagne mb-4 block text-3xl">star</span>
+                        <h4 class="text-white text-2xl font-bold">Golden Jubilees</h4>
+                        <p class="text-white/60 text-sm mt-1">Celebrating heritage and legacy</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Why Choose Us / Heritage Section -->
+    <section class="py-32 px-8 md:px-20 bg-midnight text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-linear-to-l from-champagne/10 to-transparent"></div>
+        <div class="container mx-auto relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span class="text-champagne font-bold tracking-[0.3em] text-xs uppercase mb-4 block">The Heritage
+                    Promise</span>
+                <h2 class="text-4xl md:text-5xl font-extrabold leading-tight">Why Elite Families <span
+                        class="text-champagne italic">Choose Us</span></h2>
+            </div>
+            <div class="px-10 md:px-0 grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div
+                    class="group bg-white/5 p-10 rounded-4xl border border-white/10 hover:bg-white/10 hover:-translate-y-2 transition-all duration-500 relative overflow-hidden">
+                    <div
+                        class="absolute -right-10 -top-10 size-40 bg-champagne/10 rounded-full blur-3xl group-hover:bg-champagne/20 transition-all duration-500">
+                    </div>
+                    <div
+                        class="size-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-champagne mb-8 group-hover:bg-champagne group-hover:text-midnight transition-all duration-500 relative z-10">
+                        <span class="material-symbols-outlined text-3xl">castle</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 relative z-10">Palatial Access</h3>
+                    <p class="text-gray-400 leading-relaxed text-sm relative z-10">Exclusive partnerships with India's
+                        most
+                        prestigious heritage palaces and luxury boutique resorts.</p>
+                </div>
+                <!-- Card 2 -->
+                <div
+                    class="group bg-white/5 p-10 rounded-4xl border border-white/10 hover:bg-white/10 hover:-translate-y-2 transition-all duration-500 relative overflow-hidden">
+                    <div
+                        class="absolute -right-10 -top-10 size-40 bg-champagne/10 rounded-full blur-3xl group-hover:bg-champagne/20 transition-all duration-500">
+                    </div>
+                    <div
+                        class="size-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-champagne mb-8 group-hover:bg-champagne group-hover:text-midnight transition-all duration-500 relative z-10">
+                        <span class="material-symbols-outlined text-3xl">currency_rupee</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 relative z-10">Transparent Valuation</h3>
+                    <p class="text-gray-400 leading-relaxed text-sm relative z-10">Best-in-class rates with ₹0 hidden
+                        costs. Our
+                        heritage relationships pass direct value to your celebration.</p>
+                </div>
+                <!-- Card 3 -->
+                <div
+                    class="group bg-white/5 p-10 rounded-4xl border border-white/10 hover:bg-white/10 hover:-translate-y-2 transition-all duration-500 relative overflow-hidden">
+                    <div
+                        class="absolute -right-10 -top-10 size-40 bg-champagne/10 rounded-full blur-3xl group-hover:bg-champagne/20 transition-all duration-500">
+                    </div>
+                    <div
+                        class="size-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-champagne mb-8 group-hover:bg-champagne group-hover:text-midnight transition-all duration-500 relative z-10">
+                        <span class="material-symbols-outlined text-3xl">auto_fix</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 relative z-10">Artisanal Curation</h3>
+                    <p class="text-gray-400 leading-relaxed text-sm relative z-10">From Michelin-star chefs specialized
+                        in regional
+                        cuisines to traditional master craftsmen for décor.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Curated Themes Carousel -->
+    <section class="py-32 bg-surface overflow-hidden">
+        <div class="container mx-auto px-8 md:px-20 mb-16">
+            <span class="text-champagne font-bold tracking-[0.2em] text-xs uppercase mb-4 block">The Design
+                Studio</span>
+            <h2 class="text-4xl md:text-5xl font-extrabold text-midnight">Curated Themes</h2>
+        </div>
+        <div class="overflow-hidden pb-16 px-6 md:px-20">
+            <div class="flex gap-5 md:gap-10 animate-scroll">
+                <!-- Set 1 -->
+                <div class="flex-none w-[80vw] sm:w-[60vw] md:w-[600px]">
+                    <div class="group relative h-[450px] md:h-[600px] rounded-4xl overflow-hidden">
+                        <img alt="Indian Royal Gold Theme"
+                            class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOrQpQsYOSlikX8owLoO8lRkpiD0PaFfIVx7Yjt7Y1KeGEQZDrgDLVunw6ultabzGjqTdiKgijicrB50RpXMRItNUE1yK5FnDUDRoQnjWBBS9sfPfoiEzxq9xndma5FCezqC69620hkk8iGFQ1o9WHcP4l_K3wKIgdQq40ewVcaskGB65QXwT1zT8PPZlmkiFMjfF0bbDdeNIXSP-dhB2DOKCHJJHBnjnDFJxXw9kWZas9fuzRr4Qh3j8LAcfL1TBouP1gHyQQKWk" />
+                        <div class="absolute inset-0 bg-linear-to-t from-midnight/80 to-transparent"></div>
+                        <div class="absolute bottom-12 left-12">
+                            <h4 class="text-3xl font-bold text-white mb-2">Rajputana Splendor</h4>
+                            <p class="text-champagne-light font-medium">Bespoke Gold & Crimson accents</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-none w-[80vw] sm:w-[60vw] md:w-[600px]">
+                    <div class="group relative h-[450px] md:h-[600px] rounded-4xl overflow-hidden">
+                        <img alt="Indian Garden Mehendi"
+                            class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA18H8rD6BBuXk3WwmEtxbo8evZIWOhjkXEmjGik72vStTnAly-s0WiBgcI9QssOgzaadJoPD-v9zohWj4-osm1DgUBbjIT9Cdr-VKkhKUnSqcf1uYEFbiIqPoGms6wQg4AOBSGOgvA7wyi3XiyYd_2UDGUIiNoJgrQaEFl8E88VbF122rtA18PNrIibmiMzKUm2EoCarjZaYd2E5KsjXTk0XDeTf7NktpQ8RwEjEyoAusWxc0rwIsbIACoZtZD0l32H6j_wWewonE" />
+                        <div class="absolute inset-0 bg-linear-to-t from-midnight/80 to-transparent"></div>
+                        <div class="absolute bottom-12 left-12">
+                            <h4 class="text-3xl font-bold text-white mb-2">Tropical Mehendi</h4>
+                            <p class="text-champagne-light font-medium">Lush marigold and palm arrangements</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-none w-[80vw] sm:w-[60vw] md:w-[600px]">
+                    <div class="group relative h-[450px] md:h-[600px] rounded-4xl overflow-hidden">
+                        <img alt="Modern Indian Reception"
+                            class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9pX9xkNdu_NblTT6tn9lBqLifDUhvQ8mQ1WNon9ief5EBiKd-eKcG1pg3aXPBlM8N-12W69iRpJoQdpuhn4h2VNSZWq8plJ-K-hIUe4tuk6KEG_hQp2vCxXEvugKsXUfrs0zwRJH1K89ZBpgvqaVXPweW_7_0ZbP9GkZTy5QaEwoloxmOaQBFopQp19dZW__JXwni19a-1JJaQhhgHXMNtg-ga-CCdg353n4m2ZxGDnkfVODVK0BgcooVnn-pmUq0LEFB3vnj3-w" />
+                        <div class="absolute inset-0 bg-linear-to-t from-midnight/80 to-transparent"></div>
+                        <div class="absolute bottom-12 left-12">
+                            <h4 class="text-3xl font-bold text-white mb-2">Contemporary Sufi</h4>
+                            <p class="text-champagne-light font-medium">Minimalist glass and candlelit elegance</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Set 2 (Duplicate for Loop) -->
+                <div class="flex-none w-[80vw] sm:w-[60vw] md:w-[600px]">
+                    <div class="group relative h-[450px] md:h-[600px] rounded-4xl overflow-hidden">
+                        <img alt="Indian Royal Gold Theme"
+                            class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOrQpQsYOSlikX8owLoO8lRkpiD0PaFfIVx7Yjt7Y1KeGEQZDrgDLVunw6ultabzGjqTdiKgijicrB50RpXMRItNUE1yK5FnDUDRoQnjWBBS9sfPfoiEzxq9xndma5FCezqC69620hkk8iGFQ1o9WHcP4l_K3wKIgdQq40ewVcaskGB65QXwT1zT8PPZlmkiFMjfF0bbDdeNIXSP-dhB2DOKCHJJHBnjnDFJxXw9kWZas9fuzRr4Qh3j8LAcfL1TBouP1gHyQQKWk" />
+                        <div class="absolute inset-0 bg-linear-to-t from-midnight/80 to-transparent"></div>
+                        <div class="absolute bottom-12 left-12">
+                            <h4 class="text-3xl font-bold text-white mb-2">Rajputana Splendor</h4>
+                            <p class="text-champagne-light font-medium">Bespoke Gold & Crimson accents</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-none w-[75vw] sm:w-[60vw] md:w-[450px]">
+                    <div class="group relative h-[450px] md:h-[600px] rounded-4xl overflow-hidden">
+                        <img alt="Indian Garden Mehendi"
+                            class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA18H8rD6BBuXk3WwmEtxbo8evZIWOhjkXEmjGik72vStTnAly-s0WiBgcI9QssOgzaadJoPD-v9zohWj4-osm1DgUBbjIT9Cdr-VKkhKUnSqcf1uYEFbiIqPoGms6wQg4AOBSGOgvA7wyi3XiyYd_2UDGUIiNoJgrQaEFl8E88VbF122rtA18PNrIibmiMzKUm2EoCarjZaYd2E5KsjXTk0XDeTf7NktpQ8RwEjEyoAusWxc0rwIsbIACoZtZD0l32H6j_wWewonE" />
+                        <div class="absolute inset-0 bg-linear-to-t from-midnight/80 to-transparent"></div>
+                        <div class="absolute bottom-12 left-12">
+                            <h4 class="text-3xl font-bold text-white mb-2">Tropical Mehendi</h4>
+                            <p class="text-champagne-light font-medium">Lush marigold and palm arrangements</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-none w-[75vw] sm:w-[60vw] md:w-[450px]">
+                    <div class="group relative h-[450px] md:h-[600px] rounded-4xl overflow-hidden">
+                        <img alt="Modern Indian Reception"
+                            class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9pX9xkNdu_NblTT6tn9lBqLifDUhvQ8mQ1WNon9ief5EBiKd-eKcG1pg3aXPBlM8N-12W69iRpJoQdpuhn4h2VNSZWq8plJ-K-hIUe4tuk6KEG_hQp2vCxXEvugKsXUfrs0zwRJH1K89ZBpgvqaVXPweW_7_0ZbP9GkZTy5QaEwoloxmOaQBFopQp19dZW__JXwni19a-1JJaQhhgHXMNtg-ga-CCdg353n4m2ZxGDnkfVODVK0BgcooVnn-pmUq0LEFB3vnj3-w" />
+                        <div class="absolute inset-0 bg-linear-to-t from-midnight/80 to-transparent"></div>
+                        <div class="absolute bottom-12 left-12">
+                            <h4 class="text-3xl font-bold text-white mb-2">Contemporary Sufi</h4>
+                            <p class="text-champagne-light font-medium">Minimalist glass and candlelit elegance</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Testimonials Section -->
+    <section class="py-32 px-8 md:px-20 bg-midnight-light text-white overflow-hidden relative">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-12 gap-12 items-center">
+                <div class="col-span-12 lg:col-span-4">
+                    <span
+                        class="text-champagne font-bold tracking-[0.2em] text-xs uppercase mb-4 block">Testimonials</span>
+                    <h2 class="text-4xl md:text-5xl font-extrabold leading-tight mb-8">Client Stories</h2>
+                    <p class="text-gray-400 text-lg leading-relaxed">Experience the magic through the eyes of those who
+                        trusted us with their legacy moments.</p>
+                </div>
+                <div class="col-span-12 lg:col-span-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div
+                            class="bg-midnight p-10 rounded-4xl border border-white/5 shadow-soft relative overflow-hidden group">
+                            <span
+                                class="material-symbols-outlined text-white/5 text-[150px] absolute -top-10 -right-10 pointer-events-none">format_quote</span>
+                            <div class="flex items-center gap-5 mb-8">
+                                <div class="size-16 rounded-full overflow-hidden border-2 border-champagne/20">
+                                    <img alt="Ananya Sharma" class="w-full h-full object-cover"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnNYN1Sn8dAbrlHmIPdEAw8D7Z2HNPltu3GKuDQBA4cTcTQHXRLVGhhJCg4BWan_K4V3D2qCu06ZTq6Lkvuye5HzFaSktAY_No5rrqH-DoJC2dmNzcsSWYll5jcUrKLfIAadK7aiWrRKVxUsZR_pVWyW9-uQUWa5otpH7cyBufyKOc1oVw5p3yEsRfDyIOOSTb-KIoFp4-uxqyYa2OltvXYtRznBd02nffzZnyq_43iLK3tW3Iktw7u-Z5aQgF4tFyhhKpMf1OgAA" />
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-white text-lg leading-none mb-1">Ananya Sharma</h4>
+                                    <p class="text-champagne text-xs font-bold uppercase tracking-widest">Bride, New
+                                        Delhi</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-300 italic text-lg leading-relaxed relative z-10">"The Udaipur wedding
+                                they organized was straight out of a dream. Every detail, from the rose petal shower to
+                                the ₹4.5L lighting setup, was flawless."</p>
+                        </div>
+                        <div
+                            class="bg-midnight p-10 rounded-4xl border border-white/5 shadow-soft relative overflow-hidden group">
+                            <span
+                                class="material-symbols-outlined text-white/5 text-[150px] absolute -top-10 -right-10 pointer-events-none">format_quote</span>
+                            <div class="flex items-center gap-5 mb-8">
+                                <div class="size-16 rounded-full overflow-hidden border-2 border-champagne/20">
+                                    <img alt="Vikram Malhotra" class="w-full h-full object-cover"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-YKCAttBCreoaEgiPd6l-lTV9QYSIy6fzGN7kBDcLsQQY-fGj8yQlf16ET_5_ijBbrPPSR3SIPq5UHiugEISAaGaUv2zBVUq573wKMcb83YObmcF1IbUixKwslPHrnmygppWTzysCmcpiSpgkCF6aIHlsZvBP6mxlIjResgVq9yoRCF68tiOmJwJWsUdWBB5g4ajKIbDBXUv-sQvpQHrtrGbrMvUjrzWe4Y_m-Gt-ICIaFWVN0b_iWl22I5LhtsFnsDa4UTFRRH0" />
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-white text-lg leading-none mb-1">Vikram Malhotra</h4>
+                                    <p class="text-champagne text-xs font-bold uppercase tracking-widest">Director, Tech
+                                        Global</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-300 italic text-lg leading-relaxed relative z-10">"Unmatched
+                                professionalism for our annual Mumbai gala. They handled the 500+ guests with such grace
+                                that we could actually enjoy our own event."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Call to Action Section -->
+    <section class="py-32 px-8 md:px-20 bg-surface">
+        <div class="max-w-6xl mx-auto rounded-[3rem] bg-midnight relative overflow-hidden p-12 md:p-24 text-center">
+            <div
+                class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10">
+            </div>
+            <div
+                class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 size-96 bg-champagne/10 rounded-full blur-[100px]">
+            </div>
+            <div
+                class="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 size-96 bg-champagne/10 rounded-full blur-[100px]">
+            </div>
+            <div class="relative z-10">
+                <h2 class="text-4xl md:text-7xl font-extrabold text-white leading-tight tracking-tighter mb-8">
+                    Your Royal Journey <br /><span class="text-champagne italic">Starts Here</span>
+                </h2>
+                <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-12">
+                    Join an elite circle of hosts who redefine luxury. Let's create an Indian celebration that will be
+                    remembered for generations.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+                    <button routerLink="/info"
+                        class="w-full sm:w-auto px-10 py-5 bg-champagne text-midnight font-extrabold rounded-2xl hover:bg-white hover:scale-105 transition-all shadow-xl shadow-champagne/10">
+                        Enquire Now
+                    </button>
+                    <button routerLink="/info"
+                        class="w-full sm:w-auto px-10 py-5 bg-white/5 text-white border border-white/10 font-extrabold rounded-2xl hover:bg-white/10 transition-all">
+                        Request a Catalog
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <app-footer />
+</div>

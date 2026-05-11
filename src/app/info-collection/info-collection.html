@@ -1,0 +1,197 @@
+<div class="min-h-screen bg-surface flex flex-col relative overflow-hidden">
+    <!-- Navbar (simplified) -->
+    <header class="glass-nav sticky top-0 z-50 h-20 px-8 flex items-center justify-between border-b border-gray-100">
+        <a routerLink="/" class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-midnight rounded-xl flex items-center justify-center">
+                <span class="material-symbols-outlined text-champagne text-xl">celebration</span>
+            </div>
+            <h2 class="text-midnight text-xl font-extrabold tracking-tight">EventEase</h2>
+        </a>
+        <a routerLink="/dashboard" class="text-sm font-bold text-gray-500 hover:text-midnight transition-colors flex items-center gap-2">
+            Cancel
+            <span class="material-symbols-outlined text-sm">close</span>
+        </a>
+    </header>
+
+    <!-- Main Wizard Area -->
+    <main class="flex-1 flex flex-col items-center justify-center px-4 py-12 relative z-10">
+        <div class="w-full max-w-3xl">
+            <!-- Progress Bar -->
+            <div class="mb-12">
+                <div class="flex justify-between mb-3">
+                    <span class="text-xs font-bold text-champagne uppercase tracking-widest">Step {{ currentStep }} of {{ totalSteps }}</span>
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">
+                        {{ currentStep === 1 ? 'Event Type' : currentStep === 2 ? 'Details' : currentStep === 3 ? 'Scale' : 'Finalize' }}
+                    </span>
+                </div>
+                <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-champagne transition-all duration-500 ease-out" [style.width.%]="(currentStep / totalSteps) * 100"></div>
+                </div>
+            </div>
+
+            <!-- Form Container -->
+            <div class="bg-white rounded-[3rem] shadow-premium border border-gray-50 p-8 md:p-16 min-h-[500px] flex flex-col justify-between relative overflow-hidden">
+                <!-- Step 1: Event Type -->
+                <div *ngIf="currentStep === 1" class="animate-slide-up flex-1">
+                    <h2 class="text-4xl font-extrabold text-midnight mb-4">What are we celebrating?</h2>
+                    <p class="text-gray-500 mb-10">Select the type of event you're looking to plan with our premium services.</p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <button (click)="setEventType('Wedding')" 
+                                class="p-6 rounded-3xl border-2 transition-all flex flex-col items-center gap-4 group"
+                                [class.border-champagne]="eventData.eventType === 'Wedding'"
+                                [class.bg-champagne/5]="eventData.eventType === 'Wedding'"
+                                [class.border-gray-100]="eventData.eventType !== 'Wedding'"
+                                [class.hover:border-champagne/50]="eventData.eventType !== 'Wedding'">
+                            <div class="w-16 h-16 rounded-full flex items-center justify-center transition-colors"
+                                 [class.bg-champagne]="eventData.eventType === 'Wedding'"
+                                 [class.text-white]="eventData.eventType === 'Wedding'"
+                                 [class.bg-gray-50]="eventData.eventType !== 'Wedding'"
+                                 [class.text-gray-400]="eventData.eventType !== 'Wedding'"
+                                 [class.group-hover:bg-champagne/20]="eventData.eventType !== 'Wedding'"
+                                 [class.group-hover:text-champagne]="eventData.eventType !== 'Wedding'">
+                                <span class="material-symbols-outlined text-3xl">favorite</span>
+                            </div>
+                            <h3 class="font-bold text-lg" [class.text-midnight]="eventData.eventType === 'Wedding'" [class.text-gray-500]="eventData.eventType !== 'Wedding'">Grand Wedding</h3>
+                        </button>
+
+                        <button (click)="setEventType('Corporate')" 
+                                class="p-6 rounded-3xl border-2 transition-all flex flex-col items-center gap-4 group"
+                                [class.border-champagne]="eventData.eventType === 'Corporate'"
+                                [class.bg-champagne/5]="eventData.eventType === 'Corporate'"
+                                [class.border-gray-100]="eventData.eventType !== 'Corporate'"
+                                [class.hover:border-champagne/50]="eventData.eventType !== 'Corporate'">
+                            <div class="w-16 h-16 rounded-full flex items-center justify-center transition-colors"
+                                 [class.bg-champagne]="eventData.eventType === 'Corporate'"
+                                 [class.text-white]="eventData.eventType === 'Corporate'"
+                                 [class.bg-gray-50]="eventData.eventType !== 'Corporate'"
+                                 [class.text-gray-400]="eventData.eventType !== 'Corporate'"
+                                 [class.group-hover:bg-champagne/20]="eventData.eventType !== 'Corporate'"
+                                 [class.group-hover:text-champagne]="eventData.eventType !== 'Corporate'">
+                                <span class="material-symbols-outlined text-3xl">business_center</span>
+                            </div>
+                            <h3 class="font-bold text-lg" [class.text-midnight]="eventData.eventType === 'Corporate'" [class.text-gray-500]="eventData.eventType !== 'Corporate'">Corporate Summit</h3>
+                        </button>
+
+                        <button (click)="setEventType('Party')" 
+                                class="p-6 rounded-3xl border-2 transition-all flex flex-col items-center gap-4 group"
+                                [class.border-champagne]="eventData.eventType === 'Party'"
+                                [class.bg-champagne/5]="eventData.eventType === 'Party'"
+                                [class.border-gray-100]="eventData.eventType !== 'Party'"
+                                [class.hover:border-champagne/50]="eventData.eventType !== 'Party'">
+                            <div class="w-16 h-16 rounded-full flex items-center justify-center transition-colors"
+                                 [class.bg-champagne]="eventData.eventType === 'Party'"
+                                 [class.text-white]="eventData.eventType === 'Party'"
+                                 [class.bg-gray-50]="eventData.eventType !== 'Party'"
+                                 [class.text-gray-400]="eventData.eventType !== 'Party'"
+                                 [class.group-hover:bg-champagne/20]="eventData.eventType !== 'Party'"
+                                 [class.group-hover:text-champagne]="eventData.eventType !== 'Party'">
+                                <span class="material-symbols-outlined text-3xl">celebration</span>
+                            </div>
+                            <h3 class="font-bold text-lg" [class.text-midnight]="eventData.eventType === 'Party'" [class.text-gray-500]="eventData.eventType !== 'Party'">Private Celebration</h3>
+                        </button>
+                        
+                        <button (click)="setEventType('Other')" 
+                                class="p-6 rounded-3xl border-2 transition-all flex flex-col items-center gap-4 group"
+                                [class.border-champagne]="eventData.eventType === 'Other'"
+                                [class.bg-champagne/5]="eventData.eventType === 'Other'"
+                                [class.border-gray-100]="eventData.eventType !== 'Other'"
+                                [class.hover:border-champagne/50]="eventData.eventType !== 'Other'">
+                            <div class="w-16 h-16 rounded-full flex items-center justify-center transition-colors"
+                                 [class.bg-champagne]="eventData.eventType === 'Other'"
+                                 [class.text-white]="eventData.eventType === 'Other'"
+                                 [class.bg-gray-50]="eventData.eventType !== 'Other'"
+                                 [class.text-gray-400]="eventData.eventType !== 'Other'"
+                                 [class.group-hover:bg-champagne/20]="eventData.eventType !== 'Other'"
+                                 [class.group-hover:text-champagne]="eventData.eventType !== 'Other'">
+                                <span class="material-symbols-outlined text-3xl">more_horiz</span>
+                            </div>
+                            <h3 class="font-bold text-lg" [class.text-midnight]="eventData.eventType === 'Other'" [class.text-gray-500]="eventData.eventType !== 'Other'">Other/Custom</h3>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Time & Place -->
+                <div *ngIf="currentStep === 2" class="animate-slide-up flex-1">
+                    <h2 class="text-4xl font-extrabold text-midnight mb-4">When and where?</h2>
+                    <p class="text-gray-500 mb-10">Set the stage for your extraordinary celebration.</p>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Preferred Date</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-champagne">calendar_month</span>
+                                <input type="date" [(ngModel)]="eventData.date" class="w-full bg-gray-50 border border-gray-100 rounded-2xl pl-12 pr-6 py-4 text-midnight focus:outline-none focus:border-champagne focus:ring-1 focus:ring-champagne transition-all font-bold" />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Location/City</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-champagne">location_on</span>
+                                <input type="text" [(ngModel)]="eventData.location" placeholder="e.g. Udaipur, Rajasthan" class="w-full bg-gray-50 border border-gray-100 rounded-2xl pl-12 pr-6 py-4 text-midnight focus:outline-none focus:border-champagne focus:ring-1 focus:ring-champagne transition-all font-bold" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Scale -->
+                <div *ngIf="currentStep === 3" class="animate-slide-up flex-1">
+                    <h2 class="text-4xl font-extrabold text-midnight mb-4">Understanding the scale</h2>
+                    <p class="text-gray-500 mb-10">This helps us curate the right venues and artisans for you.</p>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Estimated Guest Count</label>
+                            <select [(ngModel)]="eventData.guests" class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-6 py-4 text-midnight focus:outline-none focus:border-champagne focus:ring-1 focus:ring-champagne transition-all font-bold appearance-none cursor-pointer">
+                                <option value="" disabled selected>Select guest count</option>
+                                <option value="Under 50">Under 50 (Intimate)</option>
+                                <option value="50-150">50 - 150</option>
+                                <option value="150-300">150 - 300</option>
+                                <option value="300-500">300 - 500</option>
+                                <option value="500+">500+ (Grand)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Budget Range</label>
+                            <select [(ngModel)]="eventData.budget" class="w-full bg-gray-50 border border-gray-100 rounded-2xl px-6 py-4 text-midnight focus:outline-none focus:border-champagne focus:ring-1 focus:ring-champagne transition-all font-bold appearance-none cursor-pointer">
+                                <option value="" disabled selected>Select budget range</option>
+                                <option value="5-15L">₹5L - ₹15L</option>
+                                <option value="15-30L">₹15L - ₹30L</option>
+                                <option value="30-50L">₹30L - ₹50L</option>
+                                <option value="50L+">₹50L+</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Finalize -->
+                <div *ngIf="currentStep === 4" class="animate-slide-up flex-1 text-center flex flex-col items-center justify-center">
+                    <div class="w-24 h-24 bg-green-50 rounded-full flex items-center justify-center text-green-500 mb-8 mx-auto">
+                        <span class="material-symbols-outlined text-5xl">task_alt</span>
+                    </div>
+                    <h2 class="text-4xl font-extrabold text-midnight mb-4">You're All Set!</h2>
+                    <p class="text-gray-500 max-w-md mx-auto mb-10">We've gathered your requirements. Our dedicated luxury planner will analyze these details and prepare an exclusive presentation for you.</p>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="mt-12 flex items-center justify-between pt-8 border-t border-gray-100">
+                    <button *ngIf="currentStep > 1 && currentStep < 4" (click)="prevStep()" class="text-gray-500 font-bold hover:text-midnight transition-colors px-6 py-3">
+                        Back
+                    </button>
+                    <div *ngIf="currentStep === 1"></div> <!-- Spacer for first step -->
+                    
+                    <button *ngIf="currentStep < 4" (click)="nextStep()" 
+                            [disabled]="currentStep === 1 && !eventData.eventType"
+                            class="ml-auto bg-midnight text-white px-8 py-4 rounded-2xl font-bold flex items-center gap-2 hover:bg-champagne hover:text-midnight transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed">
+                        Continue
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </button>
+
+                    <button *ngIf="currentStep === 4" routerLink="/dashboard" class="w-full bg-champagne text-midnight px-8 py-4 rounded-2xl font-extrabold flex items-center justify-center gap-2 hover:bg-white hover:shadow-xl transition-all shadow-champagne/20">
+                        Go to My Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
